@@ -1,5 +1,8 @@
 ﻿using System;
 using System.Windows.Forms;
+using SistemaTrazabilidadLogistica.Dominio;
+using SistemaTrazabilidadLogistica.Estructuras;
+using SistemaTrazabilidadLogistica.Servicios;
 using SistemaTrazabilidadLogistica.UI;
 
 namespace SistemaTrazabilidadLogistica
@@ -9,9 +12,10 @@ namespace SistemaTrazabilidadLogistica
         [STAThread]
         static void Main()
         {
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmTrazabilidad());
+            ApplicationConfiguration.Initialize();
+            ITrazabilidadRepositorio repositorio = new ListaOrdenada();
+            IServicioRastreo servicio = new ServicioRastreo(repositorio);
+            Application.Run(new frmTrazabilidad(servicio));
         }
     }
 }
